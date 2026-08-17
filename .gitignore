@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Env / secrets
+.env
+.secrets/
+credentials/
+*.token.json
+token.json
+client_secret*.json
+
+# Local data
+data/*.db
+data/*.sqlite3
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Test
+.pytest_cache/
+.coverage
