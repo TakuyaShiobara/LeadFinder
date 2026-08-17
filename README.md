@@ -16,12 +16,31 @@
 
 ## セットアップ
 
+Python環境を直接構築する方法と、Dockerで動かす方法のどちらでも利用できます。
+
+### 方法A: Python環境を直接使う
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
+
+### 方法B: Docker を使う（Pythonのインストール・venv管理が不要）
+
+Docker Desktop（または Docker Engine + Docker Compose）だけインストールしてください。Pythonのインストールやバージョン管理は一切不要です。
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+初回はイメージのビルドに数分かかります。起動後は http://localhost:8000 にブラウザでアクセスできます。OAuthのリダイレクトURIも `http://localhost:8000/api/auth/callback` のまま（ホストの8000番ポートにマッピングされているため）変更不要です。
+
+`.env` は `docker compose` がホスト側のファイルをコンテナに読み込みます。SQLiteのデータ（`./data`）とOAuthトークン（`./.secrets`）はホスト側のフォルダにボリュームとして永続化されるので、コンテナを再作成してもログインし直す必要はありません。
+
+停止する場合は `Ctrl+C`、バックグラウンド起動する場合は `docker compose up --build -d`、停止・削除は `docker compose down` です。コードを変更した場合は `docker compose up --build` で再ビルドしてください。
 
 ### MOCK_MODE で動かす（Google APIの認証情報なしで開発・動作確認）
 
@@ -61,7 +80,9 @@ uvicorn app.main:app --reload
    uvicorn app.main:app --reload
    ```
 
-   ブラウザで http://localhost:8000 を開くと認証ボタンが表示されるので、Googleアカウントでログインしてください。認証情報は `.secrets/token.json`（gitignore対象）に保存され、以降は再ログイン不要です。
+   Dockerを使う場合は代わりに `docker compose up --build` を実行してください。
+
+   ブラウザで http://localhost:8000 を開くと認証ボタンが表示されるので、Googleアカウントでログインしてください。認証情報は `.secrets/token.json`（gitignore対象。Docker利用時はホスト側の `./.secrets/token.json`）に保存され、以降は再ログイン不要です。
 
 5. **出力先スプレッドシートを指定**
 

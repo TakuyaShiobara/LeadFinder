@@ -17,6 +17,7 @@ client_secret*.json
 # Local data
 data/*.db
 data/*.sqlite3
+data/*.json
 
 # OS / editor
 .DS_Store

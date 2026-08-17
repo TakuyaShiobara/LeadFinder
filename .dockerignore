@@ -1,0 +1,11 @@
+.venv
+.git
+__pycache__
+*.pyc
+data
+.secrets
+.env
+tests
+pytest.ini
+.pytest_cache
+README.md
