@@ -9,7 +9,7 @@ const { dedupeCandidates } = require("./src/dedupe");
 const { enrichWithInstagram } = require("./src/instagram");
 const { scoreLead } = require("./src/scoring");
 const { writeCsv } = require("./src/csv");
-const { braveSearch, BraveSearchError } = require("./src/braveSearch");
+const { serpApiSearch, SerpApiError } = require("./src/serpApiSearch");
 const { createMockSearch } = require("./src/mockSearch");
 
 function printUsageAndExit() {
@@ -60,7 +60,7 @@ async function main() {
 
   const searchFn = mock
     ? createMockSearch(area, businessType, count)
-    : (query, opts) => braveSearch(query, { count: Math.min(Math.max(count, 10), 20), ...opts });
+    : (query, opts) => serpApiSearch(query, { count: Math.min(Math.max(count, 10), 20), ...opts });
 
   // [1/5] Web検索中
   console.log("[1/5] Web検索中...");
@@ -117,7 +117,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  if (err instanceof BraveSearchError) {
+  if (err instanceof SerpApiError) {
     printError(err);
   } else {
     printError({ message: err.message, hint: "" });

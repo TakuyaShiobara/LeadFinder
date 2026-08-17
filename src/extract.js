@@ -4,7 +4,7 @@ const { classifyResult, extractShopName, extractAddress } = require("./classify"
 const { isChainName } = require("./chains");
 
 /**
- * Turns raw Brave Search results into shop candidate "mentions". Multiple
+ * Turns raw web search results into shop candidate "mentions". Multiple
  * mentions of the same shop are NOT merged here -- that happens in
  * dedupe.js. This step only classifies/filters and pulls out whatever
  * fields we can from each individual search result.

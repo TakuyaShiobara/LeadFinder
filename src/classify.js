@@ -78,7 +78,7 @@ function isMatomePage(title, url) {
 }
 
 /**
- * Classifies a single Brave Search result.
+ * Classifies a single web search result.
  * @returns {{type: string, hostname?: string, reason?: string}}
  */
 function classifyResult(result) {

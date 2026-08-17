@@ -28,7 +28,7 @@ function buildProfiles(targetCount) {
 
 /**
  * Returns an async search(query, opts) function with the same shape as
- * braveSearch(), backed entirely by deterministic in-memory fake data --
+ * serpApiSearch(), backed entirely by deterministic in-memory fake data --
  * no network access at all. Used for `--mock`.
  */
 function createMockSearch(area, businessType, targetCount) {
