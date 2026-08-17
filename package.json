@@ -1,0 +1,19 @@
+{
+  "name": "leadfinder",
+  "version": "1.0.0",
+  "description": "ホームページ制作の営業先をWeb検索で見つけ、CSVに出力するCLIツール",
+  "main": "leadfinder.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node leadfinder.js",
+    "mock": "node leadfinder.js \"中野区\" \"カフェ\" 10 --mock",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
